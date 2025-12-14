@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuizCraft Interactive - Interface de participation aux quiz.">
+    <title>Participer au Quiz - QuizCraft Interactive</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/quiz_participation_interface.css">
+</head>
+<body class="bg-background min-vh-100">
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-md navbar-light">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center gap-2" href="homepage.html">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient-quiz)"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="white" opacity="0.9"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#logo-gradient-quiz)"/>
+                        <defs>
+                            <linearGradient id="logo-gradient-quiz" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#2563EB"/>
+                                <stop offset="100%" stop-color="#7C3AED"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">QuizCraft</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="homepage.html">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="community_gallery.html">Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="creator_dashboard.html">Tableau de bord</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="quiz_builder.html">Créer un quiz</a>
+                        </li>
+                    </ul>
+                    <!-- CTA Buttons -->
+                    <div class="d-none d-md-flex gap-2">
+                        <a href="authentication_hub.html" class="btn btn-outline-primary">Connexion</a>
+                        <a href="authentication_hub.html" class="btn btn-primary text-white">S'inscrire</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container py-5">
+        <!-- Join Quiz Section -->
+        <section id="join-section" class="mx-auto" style="max-width: 42rem;">
+            <div class="text-center mb-5 animate-fade-in">
+                <div class="gradient-bg rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4 shadow" style="width: 80px; height: 80px;">
+                    <i class="bi bi-arrow-right text-white fs-2"></i>
+                </div>
+                <h1 class="display-5 fw-bold text-text-primary mb-3">Rejoindre un quiz</h1>
+                <p class="lead text-text-secondary">Entrez le code du quiz pour commencer votre aventure d'apprentissage</p>
+            </div>
+
+            <div class="card-elevated animate-slide-up">
+                <form id="join-form">
+                    <!-- Quiz Code Input -->
+                    <div class="mb-4">
+                        <label for="quiz-code" class="form-label fw-semibold">Code du quiz</label>
+                        <input 
+                            type="text" 
+                            class="form-control form-control-lg text-center font-monospace text-uppercase"
+                            style="letter-spacing: 0.3em;"
+                            id="quiz-code" 
+                            name="quiz-code"
+                            placeholder="ABC123"
+                            maxlength="6"
+                            required
+                            autocomplete="off">
+                        <div class="form-text">Demandez le code à votre professeur ou vérifiez votre invitation</div>
+                    </div>
+
+                    <!-- Participant Name Input -->
+                    <div class="mb-4">
+                        <label for="participant-name" class="form-label fw-semibold">Votre nom</label>
+                        <input 
+                            type="text" 
+                            class="form-control form-control-lg"
+                            id="participant-name" 
+                            name="participant-name"
+                            placeholder="Entrez votre nom"
+                            required
+                            autocomplete="name">
+                    </div>
+
+                    <!-- Join Button -->
+                    <button type="submit" class="btn btn-primary btn-lg w-100 d-flex align-items-center justify-content-center gap-2 text-white">
+                        <i class="bi bi-lightning-fill"></i>
+                        <span>Commencer le quiz</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Live Stats -->
+            <div class="row g-3 mt-4">
+                <div class="col-4">
+                    <div class="card-elevated text-center py-3">
+                        <div class="h4 fw-bold text-primary mb-1" id="active-quizzes">247</div>
+                        <div class="small text-text-secondary">Quiz actifs</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card-elevated text-center py-3">
+                        <div class="h4 fw-bold text-secondary mb-1" id="online-participants">3 892</div>
+                        <div class="small text-text-secondary">En ligne</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="card-elevated text-center py-3">
+                        <div class="h4 fw-bold text-warning mb-1">98%</div>
+                        <div class="small text-text-secondary">Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waiting Room Section (Hidden by default) -->
+        <section id="waiting-room" class="d-none mx-auto" style="max-width: 56rem;">
+            <div class="text-center mb-4">
+                <div class="d-inline-flex align-items-center gap-2 bg-success bg-opacity-10 px-3 py-2 rounded-pill mb-4">
+                    <span class="bg-success rounded-circle animate-pulse" style="width: 12px; height: 12px;"></span>
+                    <span class="small fw-medium text-success">Connecté au quiz</span>
+                </div>
+                <h2 class="display-6 fw-bold text-text-primary mb-2" id="quiz-title">Chargement...</h2>
+                <p class="lead text-text-secondary" id="quiz-description">Préparez-vous pour une aventure d'apprentissage passionnante!</p>
+            </div>
+
+            <div class="card-elevated text-center mb-4">
+                <div class="mb-4">
+                    <div class="gradient-bg rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 96px; height: 96px;">
+                        <i class="bi bi-clock text-white fs-1 animate-pulse"></i>
+                    </div>
+                    <h4 class="fw-bold text-text-primary mb-2">Le quiz commence dans 3 secondes...</h4>
+                    <p class="text-text-secondary">Préparez-vous!</p>
+                </div>
+
+                <!-- Participant Info -->
+                <div class="bg-light rounded-3 p-3 mb-4 d-inline-block">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="gradient-bg rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                            <i class="bi bi-person-fill text-white"></i>
+                        </div>
+                        <div class="text-start">
+                            <div class="fw-semibold text-text-primary" id="participant-display-name">Participant</div>
+                            <div class="small text-text-secondary">Prêt à jouer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Participants Counter -->
+                <div class="d-flex align-items-center justify-content-center gap-2 text-text-secondary">
+                    <i class="bi bi-people-fill"></i>
+                    <span><span id="participant-count" class="fw-semibold text-primary">1</span> participant(s) connecté(s)</span>
+                </div>
+            </div>
+
+            <!-- Quiz Info Cards -->
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-elevated text-center">
+                        <i class="bi bi-question-circle text-primary fs-2 mb-2"></i>
+                        <div class="h4 fw-bold text-text-primary mb-1" id="question-count">0</div>
+                        <div class="small text-text-secondary">Questions</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-elevated text-center">
+                        <i class="bi bi-stopwatch text-secondary fs-2 mb-2"></i>
+                        <div class="h4 fw-bold text-text-primary mb-1" id="time-limit">30s</div>
+                        <div class="small text-text-secondary">Par question</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card-elevated text-center">
+                        <i class="bi bi-trophy text-warning fs-2 mb-2"></i>
+                        <div class="h4 fw-bold text-text-primary mb-1">100</div>
+                        <div class="small text-text-secondary">Points max</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Active Section (Hidden by default) -->
+        <section id="quiz-active" class="d-none mx-auto" style="max-width: 56rem;">
+            <!-- Progress Bar -->
+            <div class="mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-2 small">
+                    <span class="fw-semibold text-text-primary">Question <span id="current-question">1</span> sur <span id="total-questions">0</span></span>
+                    <span class="fw-semibold text-primary" id="timer-display">30s</span>
+                </div>
+                <div class="progress" style="height: 12px;">
+                    <div class="progress-bar gradient-bg" id="progress-bar" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="card-elevated mb-4">
+                <!-- Question Header -->
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div class="flex-grow-1">
+                        <h3 class="h4 fw-bold text-text-primary mb-0" id="question-text">Chargement de la question...</h3>
+                    </div>
+                    <div class="flex-shrink-0 ms-3">
+                        <div class="gradient-bg rounded-circle d-flex align-items-center justify-content-center shadow" style="width: 64px; height: 64px;">
+                            <span class="h4 fw-bold text-white mb-0" id="timer-countdown">30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Answer Options -->
+                <div class="row g-3" id="answer-options">
+                    <!-- Options will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Score Display -->
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-trophy-fill text-warning"></i>
+                    <span class="fw-semibold text-text-primary">Score: <span id="current-score">0</span></span>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm" onclick="skipQuestion()">
+                    Passer <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Results Section (Hidden by default) -->
+        <section id="results-section" class="d-none mx-auto" style="max-width: 42rem;">
+            <div class="card-elevated text-center">
+                <div class="gradient-bg rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4" style="width: 96px; height: 96px;">
+                    <i class="bi bi-trophy-fill text-white fs-1"></i>
+                </div>
+                <h2 class="display-6 fw-bold text-text-primary mb-2">Félicitations!</h2>
+                <p class="lead text-text-secondary mb-4">Vous avez terminé le quiz</p>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-4">
+                        <div class="h3 fw-bold text-primary" id="final-score">0%</div>
+                        <div class="small text-text-secondary">Score final</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="h3 fw-bold text-success" id="correct-answers">0/0</div>
+                        <div class="small text-text-secondary">Bonnes réponses</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="h3 fw-bold text-warning" id="time-taken">0:00</div>
+                        <div class="small text-text-secondary">Temps</div>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 justify-content-center">
+                    <a href="community_gallery.html" class="btn btn-outline-primary">
+                        Explorer plus de quiz
+                    </a>
+                    <button onclick="restartQuiz()" class="btn btn-primary text-white">
+                        <i class="bi bi-arrow-repeat me-2"></i>
+                        Rejouer
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="small text-secondary mb-0">&copy; 2025 QuizCraft Interactive. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Added quiz_participation.js for full quiz functionality -->
+    <script src="../js/quiz_participation.js"></script>
+</body>
+</html>

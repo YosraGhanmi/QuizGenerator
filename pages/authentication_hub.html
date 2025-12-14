@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connectez-vous ou créez un compte QuizCraft Interactive - Accès sécurisé pour créateurs et participants">
+    <title>Connexion & Inscription - QuizCraft Interactive</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/authentication_hub.css">
+</head>
+<body class="body-gradient">
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-md navbar-light">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center gap-2" href="homepage.html">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="white" opacity="0.9"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#logo-gradient)"/>
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#2563EB"/>
+                                <stop offset="100%" stop-color="#7C3AED"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">QuizCraft</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="homepage.html">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="community_gallery.html">Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="creator_dashboard.html">Tableau de bord</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="quiz_builder.html">Créer un quiz</a>
+                        </li>
+                    </ul>
+                    <a href="homepage.html" class="btn btn-outline-secondary d-flex align-items-center gap-2">
+                        <i class="bi bi-arrow-left"></i>
+                        <span>Retour</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Authentication Container -->
+    <main class="main-container">
+        <div class="container">
+            <div class="row justify-content-center align-items-center g-5">
+                <!-- Left Side - Welcome & Benefits -->
+                <div class="col-lg-5 text-center text-lg-start animate-fade-in">
+                    <h1 class="display-5 fw-bold text-text-primary mb-3">
+                        Bienvenue sur <span class="gradient-text">QuizCraft</span>
+                    </h1>
+                    <p class="lead text-text-secondary">
+                        Accès administrateur - Gérez vos quiz et créez des expériences d'apprentissage engageantes
+                    </p>
+                </div>
+
+                <!-- Right Side - Authentication Forms -->
+                <div class="col-lg-5">
+                    <div class="form-container">
+                        <!-- Tab Navigation -->
+                        <ul class="nav nav-tabs mb-4" id="authTab" role="tablist">
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link active w-100 fw-semibold" id="login-tab" data-bs-toggle="tab" data-bs-target="#login-form" type="button" role="tab">
+                                    Connexion
+                                </button>
+                            </li>
+                            <li class="nav-item flex-fill" role="presentation">
+                                <button class="nav-link w-100 fw-semibold" id="register-tab" data-bs-toggle="tab" data-bs-target="#register-form" type="button" role="tab">
+                                    Inscription (Admin)
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="authTabContent">
+                            <!-- Login Form -->
+                            <div class="tab-pane fade show active" id="login-form" role="tabpanel">
+                                <form id="loginForm">
+                                    <!-- Email Field -->
+                                    <div class="mb-3">
+                                        <label for="login-email" class="form-label fw-medium">Adresse e-mail</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white"><i class="bi bi-envelope text-text-secondary"></i></span>
+                                            <input type="email" class="form-control" id="login-email" name="email" placeholder="votre@email.com" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Password Field -->
+                                    <div class="mb-3">
+                                        <label for="login-password" class="form-label fw-medium">Mot de passe</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white"><i class="bi bi-lock text-text-secondary"></i></span>
+                                            <input type="password" class="form-control" id="login-password" name="password" placeholder="••••••••" required>
+                                            <button class="btn btn-outline-secondary" type="button" id="toggle-login-password">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Remember Me & Forgot Password -->
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="remember-me">
+                                            <label class="form-check-label small text-text-secondary" for="remember-me">Se souvenir de moi</label>
+                                        </div>
+                                        <a href="#" class="link-primary small" data-bs-toggle="modal" data-bs-target="#forgotModal">Mot de passe oublié?</a>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold text-white">
+                                        Se connecter (Admin)
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Register Form -->
+                            <div class="tab-pane fade" id="register-form" role="tabpanel">
+                                <form id="registerForm">
+                                    <!-- Admin Registration Notice -->
+                                    <div class="alert alert-info d-flex gap-2 mb-4">
+                                        <i class="bi bi-info-circle flex-shrink-0 mt-1"></i>
+                                        <p class="small mb-0">Création de compte administrateur. Après l'inscription, vous pourrez vous connecter et accéder au tableau de bord.</p>
+                                    </div>
+
+                                    <!-- Full Name -->
+                                    <div class="mb-3">
+                                        <label for="register-name" class="form-label fw-medium">Nom complet</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white"><i class="bi bi-person text-text-secondary"></i></span>
+                                            <input type="text" class="form-control" id="register-name" name="name" placeholder="Jean Dupont" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Email Field -->
+                                    <div class="mb-3">
+                                        <label for="register-email" class="form-label fw-medium">Adresse e-mail</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white"><i class="bi bi-envelope text-text-secondary"></i></span>
+                                            <input type="email" class="form-control" id="register-email" name="email" placeholder="votre@email.com" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Password Field -->
+                                    <div class="mb-3">
+                                        <label for="register-password" class="form-label fw-medium">Mot de passe</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white"><i class="bi bi-lock text-text-secondary"></i></span>
+                                            <input type="password" class="form-control" id="register-password" name="password" placeholder="••••••••" required>
+                                            <button class="btn btn-outline-secondary" type="button" id="toggle-register-password">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </div>
+                                        <div class="progress mt-2" style="height: 4px;">
+                                            <div class="progress-bar bg-danger" id="password-strength" style="width: 0%"></div>
+                                        </div>
+                                        <small class="text-text-secondary" id="password-strength-text">Force du mot de passe</small>
+                                    </div>
+
+                                    <!-- Confirm Password -->
+                                    <div class="mb-3">
+                                        <label for="register-confirm-password" class="form-label fw-medium">Confirmer le mot de passe</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-white"><i class="bi bi-lock-fill text-text-secondary"></i></span>
+                                            <input type="password" class="form-control" id="register-confirm-password" name="confirmPassword" placeholder="••••••••" required>
+                                        </div>
+                                    </div>
+
+                                    <!-- Terms -->
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="accept-terms" required>
+                                        <label class="form-check-label small text-text-secondary" for="accept-terms">
+                                            J'accepte les <a href="#" class="link-primary">conditions d'utilisation</a> et la <a href="#" class="link-primary">politique de confidentialité</a>
+                                        </label>
+                                    </div>
+
+                                    <!-- Submit Button -->
+                                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold text-white">
+                                        Créer un compte administrateur
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title fw-semibold">Mot de passe oublié</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgot-form">
+                        <div class="mb-3">
+                            <label for="forgot-email" class="form-label fw-medium">Adresse e-mail</label>
+                            <input type="email" class="form-control" id="forgot-email" placeholder="votre@email.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 text-white">Envoyer le code</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/authentication-hub.js"></script>
+</body>
+</html>

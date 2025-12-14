@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuizCraft Quiz Builder - Créez des quiz interactifs engageants avec notre interface intuitive.">
+    <title>Créateur de Quiz - QuizCraft Interactive</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/quiz_builder.css">
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-md navbar-light">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center gap-2" href="homepage.html">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient-builder)"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="white" opacity="0.9"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#logo-gradient-builder)"/>
+                        <defs>
+                            <linearGradient id="logo-gradient-builder" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#2563EB"/>
+                                <stop offset="100%" stop-color="#7C3AED"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">QuizCraft</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="homepage.html">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="community_gallery.html">Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="creator_dashboard.html">Tableau de bord</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active fw-semibold text-primary border-bottom border-2 border-primary" href="authentication_hub.html">Créer un quiz</a>
+                        </li>
+                    </ul>
+                    <!-- User Actions -->
+                    <div class="d-none d-md-flex align-items-center gap-3">
+                        <button id="save-draft-btn" class="btn btn-link text-text-secondary d-flex align-items-center gap-2">
+                            <i class="bi bi-cloud-download"></i>
+                            <span>Enregistrer</span>
+                        </button>
+                        <a href="creator_dashboard.html" class="btn btn-outline-primary">Mes quiz</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="bg-white border-bottom py-2">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center small">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-success animate-pulse"></i>
+                    <span class="text-text-secondary">Sauvegarde automatique activée</span>
+                </div>
+                <div class="text-text-secondary">
+                    Dernière sauvegarde: <span id="last-save-time">Il y a quelques secondes</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Builder Interface -->
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- Left Sidebar - Quiz Settings & Templates -->
+            <div class="col-lg-4">
+                <!-- Quiz Information Card -->
+                <div class="card-elevated mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-semibold text-text-primary mb-0">Informations du quiz</h5>
+                        <button class="btn btn-link p-0 text-text-secondary">
+                            <i class="bi bi-gear"></i>
+                        </button>
+                    </div>
+
+                    <form>
+                        <div class="mb-3">
+                            <label for="quiz-title" class="form-label small fw-medium">Titre du quiz *</label>
+                            <input type="text" class="form-control" id="quiz-title" placeholder="Ex: Histoire de France - Révolution">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quiz-description" class="form-label small fw-medium">Description</label>
+                            <textarea class="form-control" id="quiz-description" rows="3" placeholder="Décrivez brièvement votre quiz..."></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quiz-category" class="form-label small fw-medium">Catégorie</label>
+                            <select class="form-select" id="quiz-category">
+                                <option value="">Sélectionner une catégorie</option>
+                                <option value="mathematics">Mathématiques</option>
+                                <option value="science">Sciences</option>
+                                <option value="history">Histoire</option>
+                                <option value="geography">Géographie</option>
+                                <option value="language">Langues</option>
+                                <option value="technology">Technologie</option>
+                                <option value="arts">Arts</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quiz-difficulty" class="form-label small fw-medium">Niveau de difficulté</label>
+                            <select class="form-select" id="quiz-difficulty">
+                                <option value="beginner">Débutant</option>
+                                <option value="intermediate">Intermédiaire</option>
+                                <option value="advanced">Avancé</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quiz-duration" class="form-label small fw-medium">Durée estimée (minutes)</label>
+                            <input type="number" class="form-control" id="quiz-duration" placeholder="15" min="1" max="180">
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-surface rounded-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-lock text-primary"></i>
+                                <span class="small fw-medium text-text-primary">Quiz privé</span>
+                            </div>
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="quiz-private">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Question Templates -->
+                <div class="card-elevated mb-4">
+                    <h6 class="fw-semibold text-text-primary mb-3">Modèles de questions</h6>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary text-start p-3" data-template="multiple-choice">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-primary-100 rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-check-circle text-primary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-semibold text-text-primary">Choix multiples</div>
+                                    <div class="small text-text-secondary">Une seule bonne réponse</div>
+                                </div>
+                            </div>
+                        </button>
+
+                        <button class="btn btn-outline-secondary text-start p-3" data-template="true-false">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-secondary-100 rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-arrow-left-right text-secondary"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-semibold text-text-primary">Vrai ou Faux</div>
+                                    <div class="small text-text-secondary">Question binaire</div>
+                                </div>
+                            </div>
+                        </button>
+
+                        <button class="btn btn-outline-warning text-start p-3" data-template="multiple-select">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-accent-100 rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-check2-square text-warning"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-semibold text-text-primary">Sélection multiple</div>
+                                    <div class="small text-text-secondary">Plusieurs bonnes réponses</div>
+                                </div>
+                            </div>
+                        </button>
+
+                        <button class="btn btn-outline-success text-start p-3" data-template="short-answer">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="bg-success-50 rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="bi bi-pencil text-success"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-semibold text-text-primary">Réponse courte</div>
+                                    <div class="small text-text-secondary">Texte libre</div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Assistant Card -->
+                <div class="card-elevated gradient-bg-light border border-2 border-primary">
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <div class="gradient-bg rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px;">
+                            <i class="bi bi-lightbulb text-white"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-semibold text-text-primary mb-1">Assistant IA</h6>
+                            <p class="small text-text-secondary mb-0">Besoin d'aide pour créer vos questions?</p>
+                        </div>
+                    </div>
+                    <button id="ai-assistant-btn" class="btn btn-primary w-100 text-white">
+                        Générer des suggestions (Chatbot IA)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center - Question Builder -->
+            <div class="col-lg-8">
+                <!-- Builder Header -->
+                <div class="card-elevated mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4 class="fw-bold text-text-primary mb-1">Créateur de questions</h4>
+                            <p class="text-text-secondary mb-0">Glissez-déposez pour réorganiser vos questions</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button id="preview-quiz-btn" class="btn btn-outline-primary d-flex align-items-center gap-2">
+                                <i class="bi bi-eye"></i>
+                                <span>Aperçu</span>
+                            </button>
+                            <button id="publish-quiz-btn" class="btn btn-primary d-flex align-items-center gap-2 text-white">
+                                <i class="bi bi-rocket-takeoff"></i>
+                                <span>Publier</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Questions List -->
+                    <div id="questions-container">
+                        <!-- Empty State -->
+                        <div class="text-center py-5">
+                            <div class="gradient-bg rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4" style="width: 80px; height: 80px;">
+                                <i class="bi bi-plus-lg text-white fs-2"></i>
+                            </div>
+                            <h5 class="fw-semibold text-text-primary mb-2">Aucune question</h5>
+                            <p class="text-text-secondary mb-4">Commencez par ajouter une question à votre quiz</p>
+                            <button class="btn btn-primary text-white" onclick="addQuestion()">
+                                <i class="bi bi-plus-lg me-2"></i>
+                                Ajouter une question
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="small text-secondary mb-0">&copy; 2025 QuizCraft Interactive. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Floating AI Chat Button -->
+    <button id="ai-chat-fab" class="ai-chat-fab" onclick="toggleAIChat()">
+        <i class="bi bi-robot" id="ai-fab-icon"></i>
+    </button>
+
+    <!-- Floating AI Chat Interface -->
+    <div id="ai-chat-container" class="ai-chat-container">
+        <div class="ai-chat-header">
+            <div class="d-flex align-items-center gap-2">
+                <div class="ai-avatar">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 text-white fw-semibold">Assistant IA QuizCraft</h6>
+                    <small class="text-white-50">En ligne</small>
+                </div>
+            </div>
+            <button class="btn btn-link text-white p-0" onclick="toggleAIChat()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="ai-chat-messages" id="ai-chat-messages">
+            <div class="ai-message">
+                <div class="ai-message-avatar">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <div class="ai-message-content">
+                    <p class="mb-0">Bonjour! Je suis votre assistant IA pour la création de quiz. Comment puis-je vous aider?</p>
+                    <div class="ai-suggestions mt-2">
+                        <button class="ai-suggestion-chip" onclick="sendAISuggestion('Génère 5 questions sur l\'histoire de France')">
+                            <i class="bi bi-lightbulb me-1"></i>Générer des questions
+                        </button>
+                        <button class="ai-suggestion-chip" onclick="sendAISuggestion('Améliore ma dernière question')">
+                            <i class="bi bi-magic me-1"></i>Améliorer une question
+                        </button>
+                        <button class="ai-suggestion-chip" onclick="sendAISuggestion('Donne-moi des conseils pour un bon quiz')">
+                            <i class="bi bi-info-circle me-1"></i>Conseils quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="ai-chat-input">
+            <input type="text" id="ai-chat-input-field" class="form-control" placeholder="Posez votre question..." onkeypress="handleAIChatKeypress(event)">
+            <button class="ai-send-btn" onclick="sendAIMessage()">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Added quiz builder JavaScript -->
+    <script src="../js/quiz_builder.js"></script>
+    
+    <!-- Added AI chat JavaScript -->
+    <script src="../js/ai_chat.js"></script>
+</body>
+</html>

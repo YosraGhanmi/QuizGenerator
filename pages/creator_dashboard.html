@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tableau de bord créateur QuizCraft - Gérez vos quiz, analysez les performances et engagez votre communauté">
+    <title>Tableau de bord créateur - QuizCraft Interactive</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/creator_dashboard.css">
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-md navbar-light">
+            <div class="container-fluid px-4">
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center gap-2" href="homepage.html">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient-dash)"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="white" opacity="0.9"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#logo-gradient-dash)"/>
+                        <defs>
+                            <linearGradient id="logo-gradient-dash" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#2563EB"/>
+                                <stop offset="100%" stop-color="#7C3AED"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">QuizCraft</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="homepage.html">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="community_gallery.html">Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="quiz_builder.html">Créer un quiz</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active fw-semibold text-primary border-bottom border-2 border-primary" href="creator_dashboard.html">Tableau de bord</a>
+                        </li>
+                    </ul>
+                    <!-- User Profile -->
+                    <div class="d-none d-md-flex align-items-center gap-3">
+                        <button class="btn btn-link position-relative p-2">
+                            <i class="bi bi-bell text-text-secondary fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.5rem;">3</span>
+                        </button>
+                        <div class="d-flex align-items-center gap-2 ps-3 border-start">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_11f9dcd0a-1765181753328.png" 
+                                 alt="Photo de profil"
+                                 class="rounded-circle object-fit-cover border border-2 border-primary"
+                                 style="width: 40px; height: 40px;"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=2787&auto=format&fit=crop'; this.onerror=null;">
+                            <div class="d-none d-lg-block">
+                                <div class="small fw-semibold text-text-primary">Sophie Martin</div>
+                                <div class="small text-text-secondary">Créatrice Pro</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Dashboard Layout -->
+    <div class="d-flex">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="d-none d-lg-block bg-white border-end shadow-sm" style="width: 280px; min-height: calc(100vh - 64px); position: sticky; top: 64px;">
+            <nav class="p-3">
+                <!-- Menu principal -->
+                <div class="mb-2">
+                    <small class="text-muted text-uppercase fw-bold px-3 mb-2 d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">Menu principal</small>
+                </div>
+                
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-1">
+                        <a href="#overview" class="nav-link active d-flex align-items-center gap-3 rounded-3 px-3 py-2" style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1)); border-left: 3px solid var(--color-primary);">
+                            <i class="bi bi-grid-3x3-gap-fill text-primary"></i>
+                            <span class="fw-semibold text-primary">Vue d'ensemble</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mb-1">
+                        <a href="#my-quizzes" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-secondary sidebar-link">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Mes quiz</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mb-1">
+                        <a href="#analytics" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-secondary sidebar-link">
+                            <i class="bi bi-bar-chart-line"></i>
+                            <span>Analyses</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mb-1">
+                        <a href="#participants" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-secondary sidebar-link">
+                            <i class="bi bi-people"></i>
+                            <span>Participants</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <hr class="my-3">
+                
+                <!-- Paramètres -->
+                <div class="mb-2">
+                    <small class="text-muted text-uppercase fw-bold px-3 mb-2 d-block" style="font-size: 0.7rem; letter-spacing: 0.5px;">Configuration</small>
+                </div>
+                
+                <ul class="nav flex-column">
+                    <li class="nav-item mb-1">
+                        <a href="#settings" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-secondary sidebar-link">
+                            <i class="bi bi-gear"></i>
+                            <span>Paramètres</span>
+                        </a>
+                    </li>
+                    <li class="nav-item mb-1">
+                        <a href="#help" class="nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-secondary sidebar-link">
+                            <i class="bi bi-question-circle"></i>
+                            <span>Aide</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow-1 p-4">
+            <!-- Welcome Section -->
+            <div class="mb-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                    <div>
+                        <h1 class="h2 fw-bold text-text-primary mb-2">Mes quiz</h1>
+                        <p class="text-text-secondary mb-0">Gérez et suivez vos quiz créés</p>
+                    </div>
+                    <a href="quiz_builder.html" class="btn btn-primary d-flex align-items-center gap-2 text-white">
+                        <i class="bi bi-plus-lg"></i>
+                        <span>Nouveau quiz</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats Overview Cards -->
+            <div class="row g-4 mb-4">
+                <!-- Total Quizzes -->
+                <div class="col-md-4">
+                    <div class="card-elevated hover-lift">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="gradient-bg rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <i class="bi bi-file-earmark-text text-white fs-5"></i>
+                            </div>
+                        </div>
+                        <div class="h2 fw-bold text-text-primary mb-1" id="total-quizzes-count">0</div>
+                        <div class="small text-text-secondary">Quiz créés</div>
+                    </div>
+                </div>
+
+                <!-- Taux de participants -->
+                <div class="col-md-4">
+                    <div class="card-elevated hover-lift">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="gradient-bg rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <i class="bi bi-people text-white fs-5"></i>
+                            </div>
+                        </div>
+                        <div class="h2 fw-bold text-text-primary mb-1" id="participants-rate">0</div>
+                        <div class="small text-text-secondary">Total participants</div>
+                    </div>
+                </div>
+
+                <!-- Average Score -->
+                <div class="col-md-4">
+                    <div class="card-elevated hover-lift">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="gradient-bg rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <i class="bi bi-bar-chart text-white fs-5"></i>
+                            </div>
+                        </div>
+                        <div class="h2 fw-bold text-text-primary mb-1" id="average-score">0%</div>
+                        <div class="small text-text-secondary">Score moyen</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Quizzes Section -->
+            <div class="mb-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4">
+                    <h2 class="h4 fw-bold text-text-primary mb-0">Mes quiz</h2>
+                    <div class="d-flex gap-3">
+                        <!-- Search -->
+                        <div class="input-group" style="width: 256px;">
+                            <span class="input-group-text bg-white"><i class="bi bi-search text-text-secondary"></i></span>
+                            <input type="text" class="form-control" placeholder="Rechercher un quiz..." id="search-quiz">
+                        </div>
+                        <!-- Filter -->
+                        <button class="btn btn-outline-secondary d-flex align-items-center gap-2">
+                            <i class="bi bi-funnel"></i>
+                            <span>Filtrer</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Grid -->
+                <div class="row g-4" id="quiz-grid">
+                    <!-- Quizzes will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="url(#footer-logo-gradient-dash)"/>
+                            <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="white" opacity="0.9"/>
+                            <circle cx="20" cy="20" r="4" fill="url(#footer-logo-gradient-dash)"/>
+                            <defs>
+                                <linearGradient id="footer-logo-gradient-dash" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="#2563EB"/>
+                                    <stop offset="100%" stop-color="#7C3AED"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="h5 mb-0 fw-bold">QuizCraft</span>
+                    </div>
+                    <p class="text-secondary small">Transformez l'apprentissage en aventure.</p>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-semibold mb-3">Produit</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="quiz_builder.html" class="text-secondary text-decoration-none">Créer un quiz</a></li>
+                        <li class="mb-2"><a href="community_gallery.html" class="text-secondary text-decoration-none">Galerie</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-secondary text-center mb-0">&copy; 2025 QuizCraft Interactive. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Added dashboard.js for quiz management -->
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

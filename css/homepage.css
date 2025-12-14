@@ -1,0 +1,40 @@
+/* Styles spécifiques à homepage.html */
+
+/* Hero Section - Pattern animé */
+#hero-pattern {
+  animation: patternMove 20s linear infinite;
+}
+
+@keyframes patternMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(40px, 40px); }
+}
+
+/* CTA Section - Pattern animé */
+#cta-pattern {
+  animation: ctaPatternMove 15s linear infinite;
+}
+
+@keyframes ctaPatternMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(60px, 60px); }
+}
+
+/* Quiz Card - Image hover effect */
+.card.group img {
+  transition: transform 0.3s ease-out;
+}
+
+.card.group:hover img {
+  transform: scale(1.1);
+}
+
+/* Creator Spotlight - Badge animation */
+.card-elevated .absolute.-bottom-2 {
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}

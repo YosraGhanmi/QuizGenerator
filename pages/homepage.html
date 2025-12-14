@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuizCraft Interactive - Transformez l'apprentissage en aventure. Créez des expériences d'apprentissage engageantes en quelques minutes.">
+    <title>QuizCraft Interactive - Où la connaissance rencontre l'excitation</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/homepage.css">
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-md navbar-light">
+            <div class="container">
+                <!-- Logo -->
+                <a class="navbar-brand d-flex align-items-center gap-2" href="homepage.html">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
+                        <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="white" opacity="0.9"/>
+                        <circle cx="20" cy="20" r="4" fill="url(#logo-gradient)"/>
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#2563EB"/>
+                                <stop offset="100%" stop-color="#7C3AED"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">QuizCraft</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation Links -->
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-md-0">
+                        <li class="nav-item">
+                            <a class="nav-link active fw-semibold text-primary" href="homepage.html">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="community_gallery.html">Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="authentication_hub.html">Créer un quiz</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-text-secondary" href="creator_dashboard.html">Tableau de bord</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex gap-2">
+                        <a href="authentication_hub.html" class="btn btn-outline-primary">Connexion</a>
+                        <a href="authentication_hub.html" class="btn btn-primary text-white">S'inscrire</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Animated Background -->
+    <section class="hero-section bg-primary-50 position-relative overflow-hidden">
+        <!-- Animated Background Pattern -->
+        <div class="hero-pattern position-absolute top-0 start-0 w-100 h-100" style="opacity: 0.1;">
+            <svg class="w-100 h-100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="hero-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <circle cx="20" cy="20" r="2" fill="#2563EB"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#hero-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="container position-relative py-5">
+            <div class="row align-items-center g-5">
+                <!-- Hero Content -->
+                <div class="col-lg-8 mx-auto text-center animate-fade-in">
+                    <h1 class="display-4 fw-bold text-text-primary mb-4">
+                        Transformez l'apprentissage en <span class="gradient-text">aventure</span>
+                    </h1>
+
+                    <p class="lead text-text-secondary mb-4">
+                        Créez des expériences d'apprentissage engageantes en quelques minutes. Où la connaissance rencontre l'excitation.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="d-flex flex-wrap gap-3 justify-content-center">
+                        <a href="authentication_hub.html" class="btn btn-primary btn-lg d-flex align-items-center gap-2 text-white">
+                            <i class="bi bi-plus-lg"></i>
+                            <span>Créer un quiz</span>
+                        </a>
+                        <a href="quiz_participation_interface.html" class="btn btn-outline-primary btn-lg d-flex align-items-center gap-2">
+                            <i class="bi bi-arrow-right"></i>
+                            <span>Rejoindre un quiz</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Spotlights Section -->
+    <section class="py-5 bg-secondary-50">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold text-text-primary mb-3">Créateurs en vedette</h2>
+                <p class="lead text-text-secondary">Découvrez les éducateurs qui transforment l'apprentissage</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Creator 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-elevated text-center h-100 hover-lift">
+                        <div class="position-relative d-inline-block mb-3">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1555829b6-1763295163090.png" 
+                                 alt="Portrait professionnel de Zeyneb Ibrahim, enseignante de mathématiques souriante"
+                                 class="rounded-circle object-fit-cover border border-4 border-white shadow"
+                                 style="width: 96px; height: 96px;"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=2787&auto=format&fit=crop'; this.onerror=null;">
+                            <div class="position-absolute bottom-0 end-0 translate-middle-x bg-warning rounded-circle d-flex align-items-center justify-content-center border border-2 border-white" style="width: 32px; height: 32px;">
+                                <i class="bi bi-star-fill text-white small"></i>
+                            </div>
+                        </div>
+                        <h5 class="fw-semibold text-text-primary mb-1">Zeyneb Ibrahim</h5>
+                        <p class="text-text-secondary mb-3">Professeure de mathématiques</p>
+                        <div class="d-flex justify-content-center gap-4 mb-3 small text-text-secondary">
+                            <div>
+                                <div class="fw-bold text-primary">127</div>
+                                <div>Quiz</div>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-secondary">45K</div>
+                                <div>Participants</div>
+                            </div>
+                        </div>
+                        <p class="small text-text-secondary fst-italic">"QuizCraft a transformé mes cours en expériences interactives captivantes."</p>
+                    </div>
+                </div>
+
+                <!-- Creator 2 -->
+                <div class="col-md-6 col-lg-4 d-none d-lg-block">
+                    <div class="card-elevated text-center h-100 hover-lift">
+                        <div class="position-relative d-inline-block mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2787&auto=format&fit=crop" 
+                                 alt="Portrait professionnel d'un enseignant"
+                                 class="rounded-circle object-fit-cover border border-4 border-white shadow"
+                                 style="width: 96px; height: 96px;"
+                                 loading="lazy">
+                            <div class="position-absolute bottom-0 end-0 translate-middle-x bg-warning rounded-circle d-flex align-items-center justify-content-center border border-2 border-white" style="width: 32px; height: 32px;">
+                                <i class="bi bi-star-fill text-white small"></i>
+                            </div>
+                        </div>
+                        <h5 class="fw-semibold text-text-primary mb-1">Ahmed Hassan</h5>
+                        <p class="text-text-secondary mb-3">Professeur de sciences</p>
+                        <div class="d-flex justify-content-center gap-4 mb-3 small text-text-secondary">
+                            <div>
+                                <div class="fw-bold text-primary">98</div>
+                                <div>Quiz</div>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-secondary">32K</div>
+                                <div>Participants</div>
+                            </div>
+                        </div>
+                        <p class="small text-text-secondary fst-italic">"L'outil parfait pour rendre la science accessible à tous."</p>
+                    </div>
+                </div>
+
+                <!-- Creator 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-elevated text-center h-100 hover-lift">
+                        <div class="position-relative d-inline-block mb-3">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_11730fa7e-1763294321194.png" 
+                                 alt="Portrait professionnel d'Maram Belgacem, enseignante de langues souriante"
+                                 class="rounded-circle object-fit-cover border border-4 border-white shadow"
+                                 style="width: 96px; height: 96px;"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;">
+                            <div class="position-absolute bottom-0 end-0 translate-middle-x bg-warning rounded-circle d-flex align-items-center justify-content-center border border-2 border-white" style="width: 32px; height: 32px;">
+                                <i class="bi bi-star-fill text-white small"></i>
+                            </div>
+                        </div>
+                        <h5 class="fw-semibold text-text-primary mb-1">Maram Belgacem</h5>
+                        <p class="text-text-secondary mb-3">Enseignante de langues</p>
+                        <div class="d-flex justify-content-center gap-4 mb-3 small text-text-secondary">
+                            <div>
+                                <div class="fw-bold text-primary">156</div>
+                                <div>Quiz</div>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-secondary">67K</div>
+                                <div>Participants</div>
+                            </div>
+                        </div>
+                        <p class="small text-text-secondary fst-italic">"Mes étudiants adorent apprendre avec QuizCraft. L'engagement est incroyable!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5 bg-primary-50">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold text-text-primary mb-3">Ce que disent nos utilisateurs</h2>
+                <p class="lead text-text-secondary">Des milliers d'éducateurs font confiance à QuizCraft</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Testimonial 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-elevated h-100">
+                        <div class="d-flex mb-3 text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-text-secondary mb-4">"QuizCraft a complètement transformé ma façon d'enseigner. Mes étudiants sont plus engagés que jamais et les résultats parlent d'eux-mêmes."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c7d0ead4-1763299484523.png" 
+                                 alt="Portrait de Loujayna htiwech, professeure d'histoire"
+                                 class="rounded-circle object-fit-cover me-3"
+                                 style="width: 48px; height: 48px;"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <div>
+                                <div class="fw-semibold text-text-primary">Loujayna htiwech</div>
+                                <div class="small text-text-secondary">Professeure d'histoire</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-elevated h-100">
+                        <div class="d-flex mb-3 text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-text-secondary mb-4">"Interface intuitive et fonctionnalités puissantes. J'ai créé mon premier quiz en 10 minutes et mes participants ont adoré l'expérience!"</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1c0b1b3ef-1763296195046.png" 
+                                 alt="Portrait de Houssem Ladheri, formateur en entreprise"
+                                 class="rounded-circle object-fit-cover me-3"
+                                 style="width: 48px; height: 48px;"
+                                 loading="lazy"
+                                 onerror="this.src='https://images.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg'; this.onerror=null;">
+                            <div>
+                                <div class="fw-semibold text-text-primary">Houssem Ladheri</div>
+                                <div class="small text-text-secondary">Formateur en entreprise</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-elevated h-100">
+                        <div class="d-flex mb-3 text-warning">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="text-text-secondary mb-4">"La meilleure plateforme de quiz que j'ai utilisée. Les fonctionnalités d'analyse m'aident à améliorer mes cours continuellement."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop" 
+                                 alt="Portrait d'un utilisateur"
+                                 class="rounded-circle object-fit-cover me-3"
+                                 style="width: 48px; height: 48px;"
+                                 loading="lazy">
+                            <div>
+                                <div class="fw-semibold text-text-primary">Marc Dupont</div>
+                                <div class="small text-text-secondary">Professeur de physique</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 gradient-bg text-white">
+        <div class="container text-center">
+            <h2 class="display-6 fw-bold mb-3">Prêt à commencer?</h2>
+            <p class="lead mb-4 opacity-75">Rejoignez des milliers d'éducateurs qui transforment l'apprentissage</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="authentication_hub.html" class="btn btn-light btn-lg fw-semibold">
+                    Créer un compte gratuit
+                </a>
+                <a href="community_gallery.html" class="btn btn-outline-light btn-lg">
+                    Explorer la galerie
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <!-- Brand -->
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="url(#footer-logo-gradient)"/>
+                            <path d="M20 10L28 16V24L20 30L12 24V16L20 10Z" fill="white" opacity="0.9"/>
+                            <circle cx="20" cy="20" r="4" fill="url(#footer-logo-gradient)"/>
+                            <defs>
+                                <linearGradient id="footer-logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="#2563EB"/>
+                                    <stop offset="100%" stop-color="#7C3AED"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="h5 mb-0 fw-bold">QuizCraft</span>
+                    </div>
+                    <p class="text-secondary small">Transformez l'apprentissage en aventure avec des quiz interactifs engageants.</p>
+                </div>
+
+                <!-- Product -->
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-semibold mb-3">Produit</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="authentication_hub.html" class="text-secondary text-decoration-none">Créer un quiz</a></li>
+                        <li class="mb-2"><a href="community_gallery.html" class="text-secondary text-decoration-none">Galerie</a></li>
+                        <li class="mb-2"><a href="creator_dashboard.html" class="text-secondary text-decoration-none">Tableau de bord</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-semibold mb-3">À propos</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Projet étudiant</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-semibold mb-3">Légal</h6>
+                    <ul class="list-unstyled small">
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Confidentialité</a></li>
+                        <li class="mb-2"><a href="#" class="text-secondary text-decoration-none">Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="border-secondary">
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3">
+                <p class="small text-secondary mb-2 mb-md-0">&copy; 2025 QuizCraft Interactive. Tous droits réservés.</p>
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-secondary"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-secondary"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-secondary"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-secondary"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
